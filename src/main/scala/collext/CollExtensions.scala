@@ -1,19 +1,72 @@
+
 package collext
 
-import java.util
-import java.util.*
+import java.util.Collection
+import java.util.ArrayList
+import java.util.HashSet
+import java.util.HashMap
 
-// TODO: Task 4.1. Extension methods for Collection[E]
+trait CollExtensions[E]:
 
-extension [E](coll: Collection[E]) {
+  extension (coll: Collection[E])
 
-  def toList: List[E] = ???
+    def toList: java.util.List[E]
 
-  def toSet: Set[E] = ???
+    def toSet: java.util.Set[E]
 
-  def map[R](mapper: E => R): List[R] = ???
+    def map[R](mapper: E => R): java.util.List[R]
 
-  def filter(predicate: E => Boolean): List[E] = ???
+    def filter(predicate: E => Boolean): java.util.List[E]
 
-  def toMap[K, V](keyMapper: E => K, valMapper: E => V): Map[K, V] = ???
-}
+    def toMap[K, V](
+      keyMapper: E => K,
+      valMapper: E => V
+    ): java.util.Map[K, V]
+
+
+object CollExtensions:
+
+  given [E]: CollExtensions[E] with
+
+    extension (coll: Collection[E])
+
+      def toList: java.util.List[E] =
+        new ArrayList[E](coll)
+
+      def toSet: java.util.Set[E] =
+        new HashSet[E](coll)
+
+      def map[R](mapper: E => R): java.util.List[R] =
+        val result = new ArrayList[R]()
+
+        coll.forEach { element =>
+          result.add(mapper(element))
+        }
+
+        result
+
+      def filter(predicate: E => Boolean): java.util.List[E] =
+        val result = new ArrayList[E]()
+
+        coll.forEach { element =>
+          if predicate(element) then
+            result.add(element)
+        }
+
+        result
+
+      def toMap[K, V](
+        keyMapper: E => K,
+        valMapper: E => V
+      ): java.util.Map[K, V] =
+
+        val result = new HashMap[K, V]()
+
+        coll.forEach { element =>
+          result.put(
+            keyMapper(element),
+            valMapper(element)
+          )
+        }
+
+        result

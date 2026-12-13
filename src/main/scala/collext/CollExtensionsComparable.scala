@@ -1,15 +1,46 @@
+
 package collext
 
-import java.util.{Collection, SortedSet, TreeSet}
+import java.util.Collection
+import java.util.TreeSet
+import java.util.SortedSet
 
-// TODO: Task 4.2. Extension methods for Collection[E] with E being Comparable
+extension [E <: Comparable[_ >: E]](coll: Collection[E])
 
-extension[E <: Comparable[_ >: E]](coll: Collection[E]) {
+  // Create a naturally sorted TreeSet
+  def toSortedSet: SortedSet[E] =
+    new TreeSet[E](coll)
 
-  def toSortedSet : SortedSet[E] = ???
+  // Find the smallest element
+  def min: Option[E] =
+    val iterator = coll.iterator()
 
-  def min : Option[E] = ???
+    if !iterator.hasNext then
+      None
+    else
+      var smallest = iterator.next()
 
-  def max : Option[E] = ???
+      while iterator.hasNext do
+        val current = iterator.next()
 
-}
+        if current.compareTo(smallest) < 0 then
+          smallest = current
+
+      Some(smallest)
+
+  // Find the greatest element
+  def max: Option[E] =
+    val iterator = coll.iterator()
+
+    if !iterator.hasNext then
+      None
+    else
+      var greatest = iterator.next()
+
+      while iterator.hasNext do
+        val current = iterator.next()
+
+        if current.compareTo(greatest) > 0 then
+          greatest = current
+
+      Some(greatest)

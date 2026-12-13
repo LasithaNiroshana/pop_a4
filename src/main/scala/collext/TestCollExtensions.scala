@@ -1,5 +1,5 @@
 package collext
-
+import CollExtensions.given
 import perss.{Person, persons}
 
 object TestCollExtensions {
